@@ -1,2 +1,5 @@
 # Live-bot runtime artifact output dirs (delivered separately; not source)
 deckhand-deliverables/
+
+# Local example tests
+__pycache__/
