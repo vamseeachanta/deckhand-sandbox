@@ -29,3 +29,5 @@ Public, including Pages, files, commits and PR text. Use only synthetic or
 redistributable public inputs. Cite sources and check licensing. Exclude client
 details, private URLs, personal records, tokens and proprietary standards text.
 Label illustrative results and state their limits.
+
+Rules for every AI session: the 10 rules in fleet-ops `harness/AGENTS.md`.
