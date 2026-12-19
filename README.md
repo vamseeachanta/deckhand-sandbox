@@ -1,29 +1,42 @@
-# Open Deck — Deckhand public sandbox
+# deckhand-sandbox
 
-> **Part of the Deckhand API — the API for real-world work.**
-> This sandbox holds the public **deliverables** of Deckhand API paths: each `report.html` here is what a
-> `POST /api/run` call returns — a **standards-traceable HTML report URL**, deterministic, built on real
-> code mapped to industry codes and standards (same input, same output, every time).
-> Browse the gallery above · **API catalog & spec** → https://vamseeachanta.github.io/deckhand-sandbox/api/
-> · live API paths → https://aceengineer.com/api-catalog.html · API reference: deckhand `docs/deckhand/API.md`
+Public sandbox for Open Deck, the free tier of Deckhand (by Digital Model). It holds the public deliverables of Deckhand API paths. Each `report.html` is what a `POST /api/run` call returns: a deterministic HTML report that traces to codes and standards. The same input gives the same output.
 
-Public **sandbox** for **Open Deck**, the free / open tier of **Deckhand** (by **Digital Model**).
+- API catalog and spec: https://vamseeachanta.github.io/deckhand-sandbox/api/
+- Live API paths: https://aceengineer.com/api-catalog.html
 
-Deckhand lets you drive real engineering work — analysis, documentation, issues and pull
-requests — straight from a chat message, executed by an agent under hard, auditable guardrails.
+## What the agent may do here
 
-**Open Deck** is for **known industry contacts** trying Deckhand on open, MIT-licensed,
-standards-based engineering work. This repo is a safe place to experiment:
+Open Deck is for known industry contacts who try Deckhand on open, MIT-licensed, standards-based work.
 
-- ✅ Reads, analyses, documentation drafts, reviews
-- ✅ Changes arrive as **pull requests** (writes are PR-only)
-- ⛔ No force-push, history rewrite, or deletes (denied by the engine)
-- 🔒 Scoped: the Open Deck agent can touch **only this repo** — everything else returns `404`
+| Allowed | Not allowed |
+|---|---|
+| Read, analyse, draft documentation, review | Force-push, history rewrite, deletes (the engine denies them) |
+| Propose changes as pull requests (writes are PR-only) | Touch any other repo (it returns `404`) |
 
-## How to join
-Scan the Open Deck Telegram QR (or ask your Deckhand contact), join the group, say hello, and
-once you're authorized, ask the bot to work here.
+## Layout
 
----
-*Deckhand is part of the Digital Model family — engineering work, grounded in codes and standards.
-Sandbox content is illustrative and open / MIT-licensed. Do not put proprietary or client data here.*
+| Path | Contents |
+|---|---|
+| `api/` | API catalog, OpenAPI spec, index page |
+| `domains/` | Published reports, one folder per domain |
+| `examples/` | Worked, self-contained examples (start with `cantilever-beam`) |
+| `marketing/` | Demo video and poster pipeline |
+| `protected-deliverables.txt` | Live links that CI keeps in place |
+
+## Check
+
+Python 3.11 or later:
+
+```sh
+python3 examples/cantilever-beam/deflection.py
+python3 -m unittest discover -s tests
+```
+
+## Join
+
+Ask your Deckhand contact for the Open Deck Telegram group. Once you are authorised, ask the bot to work here.
+
+## Content rules
+
+Content is illustrative and MIT-licensed. Do not add client data, private URLs or proprietary standards text.
