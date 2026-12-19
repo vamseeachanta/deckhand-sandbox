@@ -16,7 +16,7 @@ provenance:
   method: "deterministic config-driven workflow: vessel_db + vessel_suitability\
     \ + operation_envelope + weather_window + DNV-RP-H103 closed-form splash-zone"
   rao_basis: "ship-shaped (drillship) parametric proxy; vessel-specific BokaLift 2\
-    \ OrcaWave RAO dispatched (run lr_acma_3bd7c32b74db, #1111) — pamphlet auto-upgrades\
+    \ OrcaWave RAO dispatched (run lr_3bd7c32b74db, #1111) — pamphlet auto-upgrades\
     \ to actual on solve completion"
   references: 'DNV-RP-H103 / DNV-ST-N001 (marine ops); IMCA DP incident stats; HSE RR444 (mooring)'
   data_source: "public reference catalogs (mudmat/jumper/subsea-structure) + BokaLift 2\
