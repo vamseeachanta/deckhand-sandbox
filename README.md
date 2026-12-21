@@ -26,7 +26,8 @@ Open Deck is for known industry contacts who try Deckhand on open, MIT-licensed,
 
 ## Check
 
-Python 3.11 or later:
+CI uses Python 3.12 and the standard library. Every PR checks protected paths.
+Changes to examples or shared code, pushes to main and nightly runs also reproduce the worked example.
 
 ```sh
 python3 examples/cantilever-beam/deflection.py

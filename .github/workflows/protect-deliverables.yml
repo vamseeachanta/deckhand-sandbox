@@ -7,6 +7,12 @@ on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: '47 4 * * *'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -18,10 +24,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          fetch-depth: 2
           persist-credentials: false
 
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Check protected paths and changed examples
+        if: github.event_name == 'pull_request'
+        run: |
+          git diff --name-only --no-renames -z HEAD^1 HEAD > "$RUNNER_TEMP/changed"
+          python scripts/pr_tests.py "$RUNNER_TEMP/changed"
+
       - name: Reproduce worked example and check published files
-        run: python3 -m unittest discover -s tests
+        if: github.event_name != 'pull_request'
+        run: python -m unittest discover -s tests
 
       - name: Verify protected deliverables exist
         run: |
