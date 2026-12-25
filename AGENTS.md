@@ -1,5 +1,14 @@
 # deckhand-sandbox
 
+## Objective
+
+The open tier where anyone tries Deckhand: the on-ramp from outreach to paid support.
+
+- Serves: Reach
+- Measure: Sandbox users who become support conversations.
+- Ecosystem objective: watch real-world work, help with the Deckhand MCP, reach people, do the work, offer paid support, and improve every cycle.
+- Seamless rule: each repository states what it hands to the next layer and one measure. Work that moves neither this repository's measure nor an ecosystem objective's measure waits.
+
 ## Purpose
 Demonstrate reproducible engineering calculations and public API deliverables for Open Deck.
 
