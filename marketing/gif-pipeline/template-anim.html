@@ -53,6 +53,22 @@
   .rsec .kv{font-size:13.5px;color:var(--ink);line-height:1.7}
   .rsec .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--muted)}
   .rfoot{padding:10px 22px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between}
+  /* 9:16 portrait variant (?o=portrait): same timeline and content, a 675x1200 stage */
+  html.portrait,html.portrait body{width:675px;height:1200px}
+  html.portrait .stage{width:675px;height:1200px}
+  html.portrait .chead{padding:14px 20px}
+  html.portrait .chead .right{display:none}
+  html.portrait .msgs{padding:22px 20px 96px 20px}
+  html.portrait .turn{max-width:88%}html.portrait .turn.wide{max-width:96%}
+  html.portrait .overlay{padding:40px 28px}
+  html.portrait .big{font-size:36px;max-width:600px}
+  html.portrait .sub{font-size:19px}
+  html.portrait .desc,html.portrait .try{max-width:600px}
+  html.portrait .report{width:620px}
+  html.portrait .rhead{flex-wrap:wrap}
+  html.portrait .rtab{margin-left:0;width:100%}
+  html.portrait .rwin{height:760px}
+  html.portrait .cap{max-width:600px;bottom:36px;font-size:16px}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="dhmark" viewBox="-8 2 246 216"><path d="M0 10h130c58 0 100 42 100 100s-42 100-100 100H0z" fill="#0B3D91"/><path d="M38 72c20-32 64-32 84 0v76c-20 32-64 32-84 0z" fill="#2BB2A6" opacity=".9"/><path d="M30 140c12 16 31 26 55 26s43-10 55-26" fill="none" stroke="#6FE8D4" stroke-width="6" stroke-linecap="round"/><path d="M30 110c12 16 31 26 55 26s43-10 55-26" fill="none" stroke="#12A6B0" stroke-width="6" stroke-linecap="round" opacity=".7"/><path d="M30 80c12 16 31 26 55 26s43-10 55-26" fill="none" stroke="#0B3D91" stroke-width="6" stroke-linecap="round" opacity=".45"/><rect x="18" y="48" width="20" height="120" fill="#0B3D91"/><path d="M16 52c0-6.6 5.4-12 12-12s12 5.4 12 12-5.4 12-12 12-12-5.4-12-12z" fill="#0B3D91"/></symbol></defs></svg>
@@ -80,6 +96,7 @@
 
 <script>
 var SPEC = SPEC_PLACEHOLDER;
+if(new URLSearchParams(location.search).get('o')==='portrait') document.documentElement.classList.add('portrait');
 function el(id){return document.getElementById(id);}
 function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v));}

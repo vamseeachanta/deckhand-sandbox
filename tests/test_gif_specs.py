@@ -7,6 +7,7 @@ headline figures from that CSV and checks the spec shows the same values.
 
 import csv
 import json
+import struct
 import unittest
 from pathlib import Path
 
@@ -124,6 +125,58 @@ class CadSpec(unittest.TestCase):
         record = (self.RUN / "README.md").read_text(encoding="utf-8")
         self.assertIn("48796ee8", record)
         self.assertIn("demo_10_cad_plate_buckling_verification.py", record)
+
+
+def png_size(path):
+    """Width and height from a PNG IHDR chunk."""
+    head = path.read_bytes()[:24]
+    assert head[:8] == b"\x89PNG\r\n\x1a\n", path
+    return struct.unpack(">II", head[16:24])
+
+
+def mp4_video_size(path):
+    """Width and height of the first track header (tkhd) with a non-zero size."""
+    data = path.read_bytes()
+    start = 0
+    while True:
+        at = data.find(b"tkhd", start)
+        if at < 0:
+            raise AssertionError(f"no video tkhd in {path}")
+        body = at + 4
+        version = data[body]
+        offset = body + 4 + (32 if version == 1 else 20) + 8 + 8 + 36
+        width, height = struct.unpack(">II", data[offset:offset + 8])
+        if width and height:
+            return width >> 16, height >> 16
+        start = at + 4
+
+
+class PortraitVariant(unittest.TestCase):
+    """9:16 versions of the cad and manufacturing demos (#16 remaining item)."""
+
+    def test_template_switches_to_a_675_by_1200_stage(self):
+        html = (PIPELINE / "template-anim.html").read_text(encoding="utf-8")
+        self.assertIn("get('o')==='portrait'", html)
+        self.assertIn("html.portrait,html.portrait body{width:675px;height:1200px}", html)
+
+    def test_render_scripts_take_orient(self):
+        for name in ("frame-one.sh", "render-anim.sh", "render-posters.sh"):
+            with self.subTest(script=name):
+                text = (PIPELINE / name).read_text(encoding="utf-8")
+                self.assertIn("portrait", text)
+                self.assertIn("675,1200", text if name != "render-anim.sh"
+                              else (PIPELINE / "frame-one.sh").read_text(encoding="utf-8"))
+
+    def test_portrait_artifacts_are_1350_by_2400(self):
+        for slug in ("cad", "manufacturing"):
+            with self.subTest(slug=slug):
+                poster = PIPELINE / "demos" / f"{slug}-9x16.poster.png"
+                clip = PIPELINE / "demos" / f"{slug}-9x16.mp4"
+                self.assertEqual(png_size(poster), (1350, 2400))
+                self.assertEqual(mp4_video_size(clip), (1350, 2400))
+
+    def test_landscape_master_is_unchanged_in_size(self):
+        self.assertEqual(mp4_video_size(PIPELINE / "demos" / "cad.mp4"), (2400, 1350))
 
 
 if __name__ == "__main__":

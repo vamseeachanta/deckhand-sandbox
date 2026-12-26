@@ -27,10 +27,15 @@ bash render-all.sh                  # build + render every spec in specs/
 bash build-teaser.sh <slug>        # ~15 s teaser variant (TEASER_SPEED=2.3)
 SLUG=<slug>-teaser bash render-anim.sh   # -> demos/<slug>-teaser.mp4
 bash render-posters.sh             # one branded poster/thumbnail per demo (close card)
+SLUG=<slug> ORIENT=portrait bash render-anim.sh   # 9:16 -> demos/<slug>-9x16.mp4 (1350x2400)
+SLUGS=<slug> ORIENT=portrait bash render-posters.sh  # -> demos/<slug>-9x16.poster.png
 node build-web.mjs                 # in-browser live gallery -> web/ (deckhand#420)
 bash view.sh                       # gallery at http://localhost:8777/ (loopback)
 ```
-Tunables (env): `FPS` (24), `W` parallel workers (10), `GIF`/`GIF_FPS`/`GIF_W`.
+Tunables (env): `FPS` (24), `W` parallel workers (10), `GIF`/`GIF_FPS`/`GIF_W`,
+`ORIENT` (`landscape` default, or `portrait`). The portrait variant uses the same
+spec and timeline on a 675×1200 stage (the template switches on `?o=portrait`);
+the channel tags are hidden and the report window is taller, so it needs no scroll.
 Pacing lives in each spec's per-turn `hold` ms; the engine derives the timeline.
 Optional spec field `"speed": <n>` scales the whole timeline (teasers use it).
 
