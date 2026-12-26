@@ -75,5 +75,42 @@ class ManufacturingSpec(unittest.TestCase):
         self.assertTrue((self.RUN / "weld_fatigue.yml").is_file())
 
 
+class CadSpec(unittest.TestCase):
+    """specs/cad.json against the digitalmodel demo 10 plate-buckling run."""
+
+    RUN = SPECS / "runs" / "cad"
+
+    def setUp(self):
+        spec_path = SPECS / "cad.json"
+        self.assertTrue(spec_path.is_file(), "specs/cad.json missing")
+        self.spec = json.loads(spec_path.read_text(encoding="utf-8"))
+        name = "demo_10_cad_plate_buckling_verification_results.json"
+        self.data = json.loads((self.RUN / name).read_text(encoding="utf-8"))
+
+    def test_matrix_counts_match_the_recorded_run(self):
+        results = self.data["results"]
+        passed = sum(1 for row in results if row["verdict"] == "PASS")
+        text = json.dumps(self.spec, ensure_ascii=False)
+        self.assertEqual((len(results), passed), (96, 52))
+        self.assertIn(f"{len(results)} cases", text)
+        self.assertIn(f"{passed} PASS", text)
+        self.assertIn(f"{len(results) - passed} FAIL", text)
+
+    def test_deck_panel_rows_match_the_recorded_run(self):
+        outputs = self.spec["report"]["outputs"]
+        rows = [row for row in self.data["results"]
+                if row["geometry"] == "deck panel" and row["material"] == "Steel S355"]
+        self.assertEqual(len(rows), 8)
+        for row in rows:
+            with self.subTest(t=row["t_mm"], boundary=row["boundary"]):
+                self.assertIn(f"{row['sigma_cr_MPa']:.1f}", outputs)
+                self.assertIn(f"{row['usage']:.3f}", outputs)
+
+    def test_run_record_names_the_engine_commit(self):
+        record = (self.RUN / "README.md").read_text(encoding="utf-8")
+        self.assertIn("48796ee8", record)
+        self.assertIn("demo_10_cad_plate_buckling_verification.py", record)
+
+
 if __name__ == "__main__":
     unittest.main()
