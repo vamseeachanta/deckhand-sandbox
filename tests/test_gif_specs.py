@@ -68,6 +68,13 @@ class ManufacturingSpec(unittest.TestCase):
                        "40&nbsp;mm", "25&nbsp;mm"):
             self.assertIn(needle, text)
 
+    def test_clip_labels_the_result_illustrative_with_limits(self):
+        # AGENTS.md (Publication): label illustrative results, state limits.
+        for part in (self.spec["turns"][-1]["html"], self.spec["report"]["outputs"]):
+            self.assertIn("Illustrative", part)
+            self.assertIn("synthetic", part)
+        self.assertIn("edition", self.spec["report"]["outputs"])
+
     def test_run_record_names_the_engine_commit(self):
         record = (self.RUN / "README.md").read_text(encoding="utf-8")
         self.assertIn("digitalmodel", record)
@@ -105,6 +112,13 @@ class CadSpec(unittest.TestCase):
             with self.subTest(t=row["t_mm"], boundary=row["boundary"]):
                 self.assertIn(f"{row['sigma_cr_MPa']:.1f}", outputs)
                 self.assertIn(f"{row['usage']:.3f}", outputs)
+
+    def test_clip_labels_the_result_illustrative_with_limits(self):
+        # AGENTS.md (Publication): label illustrative results, state limits.
+        for part in (self.spec["turns"][-1]["html"], self.spec["report"]["outputs"]):
+            self.assertIn("Illustrative", part)
+            self.assertIn("not a design load", part)
+        self.assertIn("plasticity", self.spec["report"]["outputs"])
 
     def test_run_record_names_the_engine_commit(self):
         record = (self.RUN / "README.md").read_text(encoding="utf-8")
